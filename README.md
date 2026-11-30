@@ -148,6 +148,8 @@
 ### 1.3 公网服务（官网服务器）
 
 > 数据为 2026-11-04 经 **SSH（root@120.26.205.237）实测** + 之前的 HTTP/socket 探测。
+> 
+> **2026-11-30 复查补注**：公网 IP 已变为 `106.14.125.170`（内网 `172.24.18.79`），`njitmc.club` 现在 **301** 到 `www.njit-fkcy.top`；nginx 站点配置为 `/etc/nginx/sites-enabled/www.njit-fkcy.top`（另有 `njitmc-redirect`、`test.njit-fkcy.top`）。下文表格中除 IP 外的数字仍是 11-04 的实测值，未逐项复测。
 
 | 项目 | 实测值 |
 |---|---|
@@ -166,7 +168,10 @@
 - **代码位置**：`/opt/blockdimension/`（正式）、`/opt/blockdimension-test/`（测试），历史快照 `blockdimension-release-0233262`、`blockdimension-sqlite-bedecae`。核心 `app.py`（约 33 条路由，见下）+ `storage.py`（数据层）+ `modern_site.py` / `modern_admin.py` + 模块 `activity / avatars / error_reports / feedback_api / polls_api`；前端在 `modern-public-20261008-01/`（`app.js` 等）与 `manage-public-20261008-01/`。
 - **数据（SQLite 多库分离）**：`/var/lib/blockdimension/data/` 下 `website.sqlite3`（主库 733K：服务器/新闻/资源/教程）、`activity.sqlite3`（25.9M 玩家活跃）、`error_reports.sqlite3`（8.6M）、`feedback.sqlite3`、`polls.sqlite3`、`mua_oauth.json`；带多个 `website.sqlite3.bak-*`。
 - **nginx**（`/etc/nginx/sites-available/njitmc`）：`default_server` 拦截非 `njitmc.club` 域名 → `return 444`（防恶意域名爬取）；`njitmc.club` 80→301、443 反代 `127.0.0.1:8080`；`/promo/`→`/var/www/promo`、`/update/`→`/var/www/update`（`no-cache`）；正式站证书 `/root/web/njitmc.club.{pem,key}`，测试站证书 `/etc/letsencrypt/live/test.njitmc.club/`。
-- **部署/版本管理**：`/opt/blockdimension` 是 git 仓库，remote=`https://github.com/njit-fkcy/njitmc-website.git`（私有）；但服务器有**大量未提交改动**（`app.py`、`app.js`、`manage.js` 等 M 态，`error_reports.py` / `polls_api.py` / `polls_store.py` 未跟踪）——**服务器是运行权威，GitHub 副本滞后**。部署走 `/opt/deploy.sh test|prod`（git fetch + `--ff-only` pull + 重启）。注：`njitmc-website` 仍是官网 `docs/` 运维文档的 GitHub 落点。
+- **部署/版本管理**：`/opt/blockdimension` 是 git 仓库，remote=`https://github.com/njit-fkcy/njitmc-website.git`（私有）；但服务器有**大量未提交改动**（`app.py`、`app.js`、`manage.js` 等 M 态，`error_reports.py` / `polls_api.py` / `polls_store.py` 未跟踪）——**服务器是运行权威，GitHub 副本滞后**。
+  - **2026-11-30 更正**：机上**没有 git**（`dpkg -l git` 为 `un`，PATH 里也没有），`/opt/deploy.sh` 不存在，所以「`git fetch` + `--ff-only` pull」这一步做不了。实操是**改好后覆盖文件 + `systemctl restart blockdimension`**（`/opt/blockdimension/restart_web.sh` 已停用；`restart_web_systemd.sh` 需显式给 `BD_SERVICE_NAME` / `BD_DATABASE_FILE`，带数据库备份，属可选入口）。
+  - 后果：**GitHub 与线上不会自动同步**。推送代码后必须另做一次文件覆盖，否则线上仍是旧版；反向也一样，服务器上的改动不会自己进 GitHub。
+  - 注：`njitmc-website` 仍是官网 `docs/` 运维文档的 GitHub 落点。
 - **阿里云组件**：`aliyun.service`（云助手）、`cloudmonitor`（argusagent 云监控）、`AliYunDun`（云盾安骑士）；`ufw` inactive、iptables 默认 ACCEPT（端口管控在阿里云安全组）。
 - **凭据位置**：SSH 私钥 `E:\Users\1\Desktop\密钥\njitmc.club\laptop.pem`（登录用户 root）；`.git-credentials`、`.totp_key`、`/etc/blockdimension.env` 含敏感值，**均只记位置不记明文**。
 
