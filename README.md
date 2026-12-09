@@ -10,24 +10,25 @@
 
 ## 一、组织与基础设施
 
-### 1.1 组织仓库总览（全量 8 个）
+### 1.1 组织仓库总览（现存 6 个）
 
-组织：<https://github.com/njit-fkcy>（2026-07-12 创建，2026-10-29 起承载发布仓库；公开 6 个、私有 2 个）。
+组织：<https://github.com/njit-fkcy>（2026-07-12 创建，2026-10-29 起承载发布仓库；现存 6 个：公开 5 个、私有 1 个）。
 
-> 下表统计时间原为 **2026-11-09**；2026-11-14 已更新启动器相关行（Release / 资产 / tag 数、内网镜像、更新清单），其余数字沿用当日实测。
+> `PCL-NJITMCL-Source` 与 `archive` 两个仓库 2026-12-09 复核时已不存在（前者源码并入 `PCL-NJITMCL/source/`，后者自建起为空），不再列入下表。
+>
+> 下表为 **2026-12-09** GitHub API 实测（Release / 资产 / tag 计数与最近推送日期）。
 
 | 仓库 | 可见性 | 作用 | 最新版本 / 统计 | 最近推送 | 维护时机 |
 |---|---|---|---|---|---|
-| [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md`（14,841 B）与 `source/` | 43 个 Release / 388 个资产 / 59 个 tag（含 `v2.1.3-source`）；最新 `v2.1.3`（id 445170942，2026-11-14） | 2026-11-14 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
-| [PCL-NJITMCL-Modpacks](https://github.com/njit-fkcy/PCL-NJITMCL-Modpacks) | 公开 | **整合包与存档发布仓库**：每个整合包 / 存档是一个 Release，资产为 `.mrpack` 与分片补丁 | 17 个 Release / 39 个资产 / 17 个 tag；最新 `zshh-1.0.0` | 2026-10-29 | 开新包 / 改包：新建 Release、上传补丁、登记中控 |
-| [PCL-NJITMCL-Source](https://github.com/njit-fkcy/PCL-NJITMCL-Source) | 公开（已归档） | **历史源码仓库**（2026-11-02 建）。源码已并入 `PCL-NJITMCL/source/`，本仓库只读留档 | 0 个 Release / 1 个 tag / 约 12.8 MB | 2026-11-02 | 不再更新 |
-| [njitmcl-tools](https://github.com/njit-fkcy/njitmcl-tools) | 公开 | **发布工具仓库**：根目录 `README.md`（3,039 B）+ `njitmcl-publisher.py`（99,205 B）；`latest` Release 固定 3 资产 —— py 99,205 B、`publisher.json` 356 B、`config.example.json` 384 B | 1 个 Release（`latest`，id 427538843）/ 3 个资产 | 2026-11-04 | 工具改动：递增 `PUBLISHER_VERSION_CODE`、覆盖 `latest` 同名资产 |
-| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-11-14 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
-| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 4 个 Release / 13 个资产 / 5 个 tag；最新 `v0.1.0` | 2026-12-06 | 官网功能改动（调班「管理员指定」、部门公共文档与在线编辑、请假收集与待补假条、值班提醒角标、新学期名单导入/自动分教室/导出、演示一键重置）；请假可见与审核按本周值班教室；全站与邮件徽标换用新版矢量 logo；共研空间全量代码审查修复（P0/P1/P2 + 重复实现清理）；社团资讯后台支持正文插入视频（MP4/WebM/MOV ≤300MB）；文档同步 |
+| [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md`（14,841 B）与 `source/` | **52 个 Release / 406 个资产 / 81 个 tag**（每版含 `v<版本>-source`）；最新 **v2.3.6**（479，2026-11-30） | 2026-11-30 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
+| [PCL-NJITMCL-Modpacks](https://github.com/njit-fkcy/PCL-NJITMCL-Modpacks) | 公开 | **整合包与存档发布仓库**：每个整合包 / 存档是一个 Release，资产为 `.zip` / `.mrpack`、增量补丁与分片 | **19 个 Release / 43 个资产 / 19 个 tag**（12 整合包 + 7 存档）；最新 `saves-mechanomania-aero-0012`（2026-11-20） | 2026-11-20 | 开新包 / 改包：新建 Release、上传补丁、登记中控 |
+| [njitmcl-tools](https://github.com/njit-fkcy/njitmcl-tools) | 公开 | **发布工具仓库**：根目录 `README.md` + `njitmcl-publisher.py`；`latest` Release 固定 3 资产（py / `publisher.json` / `config.example.json`） | 1 个 Release（`latest`）/ 3 个资产 / 1 个 tag | 2026-11-04 | 工具改动：递增 `PUBLISHER_VERSION_CODE`、覆盖 `latest` 同名资产 |
+| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-09（本次更新） | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
+| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新 `4795f58`（2026-12-07）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-07 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；文档同步 |
 | [njitmc-fkcy](https://github.com/njit-fkcy/njitmc-fkcy) | 公开 | **组织主页仓库**：社团介绍与组织级说明 | 1 个 Release / 1 个资产 / 1 个 tag，`v1.0.0` | 2026-08-13 | 社团介绍变更时 |
-| `archive` | 私有 | 社团档案备份（当前为空仓库） | 0 个 Release / 0 个 tag | 2026-11-02 | 极少动 |
+| [njitmcl-plugins](https://github.com/njit-fkcy/njitmcl-plugins) | 公开 | **插件市场**：`plugins.json` 索引 + 每个插件一个 Release（tag `<plugin-id>-v<version>`，zip 内含 `plugin.json`） | 2 个 Release / 3 个资产 / 2 个 tag；最新 `gh-dns-proxy-v1.0.0` | 2026-11-10 | 上架插件：建 Release、传 zip、更新 `plugins.json` |
 
-**下载入口**：官网 <https://njitmc.club>；更新清单 <https://njitmc.club/update/njitmcl.json>；整合包与存档走 `PCL-NJITMCL-Modpacks`。
+**下载入口**：官网 <https://www.njit-fkcy.top>（`njitmc.club` 已 301 至此）；更新清单 <https://www.njit-fkcy.top/update/njitmcl.json>；整合包与存档走 `PCL-NJITMCL-Modpacks`。
 
 
 ### 1.2 内网服务器（WireGuard 组网、资源与整合包中枢）
@@ -269,11 +270,11 @@ njitmc-changelog/
 └── changes/
     ├── 2026-10-29.md             按日期，一天一份
     ├── 2026-10-30.md
-    ├── 2026-10-31.md
-    ├── 2026-11-01.md
-    ├── 2026-11-02.md
-    ├── 2026-11-03.md
-    └── 2026-11-04.md
+    ├── …
+    ├── 2026-11-28.md
+    ├── 2026-11-30.md
+    ├── 2026-12-01.md … 2026-12-07.md
+    └──                     （截至 2026-12-09 共 25 份）
 ```
 
 本文件另有副本：内网服务器 `/opt/website/网站/docs/组织仓库与服务器手册.md`、官网仓库 `njitmc-website/docs/`。
@@ -312,6 +313,14 @@ njitmc-changelog/
 | 2026-11-16 | CDN 分发 / 官网 | **社团 CDN 上线**：启动器 v2.1.4、11 个整合包、5 个存档共 9.28 GB 镜像到 `cdn.njitmc.club`；官网启动器页只保留一个 CDN 下载地址；后台资源下载来源新增「社团 CDN」，13 条资源补 CDN 直链；发布工具接入 CDN 分发（未发布） | [changes/2026-11-16.md](changes/2026-11-16.md) |
 | 2026-11-16 | 启动器 | **发布 2.2.0 / 471**：联机页拉杆统一、启动协商提速、26.x 皮肤 bridge、正版档直问 Mojang、会话地址防改写、公网房间只挂自启进程、房间地址分校内/公网、进程选择即时生效；GitHub / 内网 / CDN / 清单 / 官网同步 | [changes/2026-11-16-2.2.0.md](changes/2026-11-16-2.2.0.md) |
 | 2026-11-19 | 官网后台 / 发布工具 | 发布工具移植到管理后台：新增「发布」页、分片上传中转、CDN 与 GitHub 分发、中控登记、内网同步任务队列与状态高亮 | [changes/2026-11-19.md](changes/2026-11-19.md) |
+| 2026-11-28 | 官网 / 启动器 | 修活动包「删不掉」三层原因（路由 `404`、状态不过滤、按钮随状态消失，另修删文件异常被吞与下载名丢后缀）；发布 **2.3.4 / 477**（活动包下载后直接安装），随后 **2.3.5 / 478** 修扩展名判断（`b2.4+` 被误判）；发现正式包缺联机组件，补 CDN 分发并升档 urgent | [changes/2026-11-28.md](changes/2026-11-28.md) |
+| 2026-11-30 | 启动器 / 官网 | **发布 2.3.6 / 479**：修 1.20.1 整合包 26 个 tooltip mod 集体崩溃（agent shape 扫描与 Forge 类变换并发，默认关闭全量扫描）；`build.ps1` 补齐联机组件。官网共研空间：调班「管理员直接指定」、部门公共文档（在线预览/编辑）、一检请假自动继承二检三检 | [changes/2026-11-30.md](changes/2026-11-30.md) |
+| 2026-12-01 | 官网 | 全站社团徽标换用新版矢量 logo（`?v=20261201` 规避客户端缓存）；邮件团徽同步替换 | [changes/2026-12-01.md](changes/2026-12-01.md) |
+| 2026-12-02 | 官网 | 新增「网站导览」`/guide`（服务端直出、可索引）+ 首页 SEO + sitemap；开放 `/llms.txt`、`/llms-full.txt`、`/guide.md` 与 robots 供 AI 搜索；FAQ 结构化数据与 IndexNow；补充社团加入组织 | [changes/2026-12-02.md](changes/2026-12-02.md) |
+| 2026-12-03 | 官网 / 内网机器人 | 共研空间「请假收集」与「待补假条」上线：QQ 群机器人收假条、后端批次与请假授权、前端「请假审核」列表 | [changes/2026-12-03.md](changes/2026-12-03.md) |
+| 2026-12-04 | 官网 | 共研空间全量代码审查：P0 8 / P1 20 / P2 25 / 重复实现 12 组逐项处理（机器人令牌、审核越权、登录限速、CSRF、邮件 Host 等）；社团资讯后台支持上传视频；发布共研空间宣传片公告 | [changes/2026-12-04.md](changes/2026-12-04.md) |
+| 2026-12-06 | 官网 / 运维 | 请假审核按教室拆分（同班跨教室各自可见可审）；名单导入 / 自动分教室 / 导出；测试站演示一键重置；待审请假排除已点名请假；`test.njitmc.club` 301 整改；待审计数口径统一；请假列表按班级教室判定可见；请假去重与群消息撤回同步；补假条与销假支持 @机器人并合并为三态卡片 | [changes/2026-12-06.md](changes/2026-12-06.md) |
+| 2026-12-07 | 官网 | 请假图片与文字分两条消息按 5 分钟窗口配对；解析不出姓名不再静默丢失；当天有假条即全天请假并锁定（修复 8 处「假+旷」冲突）；补假条改为手动登记与手动销假；待审可见性修正；待补假条可改类型；请假可改状态、二级管理员可选周导出、汇总与导出按天合并 | [changes/2026-12-07.md](changes/2026-12-07.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
