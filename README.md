@@ -33,21 +33,30 @@
 
 ### 1.2 内网服务器（WireGuard 组网、资源与整合包中枢）
 
-> 数据为 2026-11-04 经 SSH 只读实测。**本机是社团唯一一台可 SSH 的自管服务器**，同时扮演「组网枢纽 + WG 门户网站 + 整合包/启动器/公共资源分发」四个角色。
+> 数据为 2026-11-04 经 SSH 只读实测；**2026-12-10 补注**：本机已搬到宿舍，现地址 `192.168.100.14`（宿舍网段），原位置（C 网段 `172.21.17.188`）换为一台 OpenWrt（下称「中转 wrt」，`wg.njit-fkcy.top` → `172.21.17.190`）。`wg.njit-fkcy.top` 的访问经「中转 wrt → 宿舍 wrt（`10.54.181.17`）→ 本机」两跳转发，详见下表与 `changes/2026-12-10.md`。**本机仍是社团唯一一台可 SSH 的自管服务器**，扮演「组网枢纽 + WG 门户网站 + 整合包/启动器/公共资源分发」。
 
 #### 主机与网络全貌
 
 | 项目 | 实测值 |
 |---|---|
 | 主机名 / 系统 | `debian`；Debian GNU/Linux 13 (trixie)，内核 `6.12.94+deb13-amd64` |
-| 硬件 | 物理机（技嘉 `B85M-D3V-A`，Intel `i5-4590` 4C4T @3.3GHz，3.7 GiB 内存，无 swap） |
-| 磁盘 | `sda3` ext4 228G，已用 50G（23%）；`sda2` ESP 300M |
-| 网卡① eth0 | `172.21.17.188/24`（校园**有线内网**，网关 `172.21.17.253`） |
-| 网卡② wlan0 | `10.51.175.234/14`（校园 **WiFi 上公网出口**，网关 `10.48.0.1`） |
+| 硬件 | 物理机（技嘉 `B85M-D3V-A`，Intel `i5-4590` 4C4T @3.3GHz，11 GiB 内存，无 swap） |
+| 磁盘 | `sda3` ext4 228G，已用 58G（26%）；`sda2` ESP 300M |
+| 网卡① eth0 | `192.168.100.14/24`（**宿舍网段**，网关 `192.168.100.1`；上联 A 网段由宿舍 wrt 提供，宿舍 wrt 的 A 地址 `10.54.181.17`） |
+| 网卡② wlan0 | **已移除**（2026-12-10：WiFi 双出口与校园网自动登录全部停用） |
 | 网卡③ wg0 | `10.8.0.1/13`（**WireGuard 服务端**，监听 UDP `51820`，115 个 peer） |
-| 域名 | `wg.njit-fkcy.top` → 公共 DNS 解析为 `172.21.17.188`（私网，只有组网内设备可达） |
+| 域名 | `wg.njit-fkcy.top` → `172.21.17.190`（**中转 wrt**，C 网段）→ 宿舍 wrt `10.54.181.17` → 本机 `192.168.100.14` |
 
-> 双出口（有线内网 + WiFi 公网）由 `update-routes.sh` + `mua-failover.sh` 管理（见下），目的：让「校园内网访问」走 eth0、「MUA 皮肤站 / 樱花穿透 / 各 DDNS 服务商」这几个必须出公网的流量走 wlan0。
+> 双出口（有线内网 + WiFi 公网）原由 `update-routes.sh` + `mua-failover.sh` 管理；**2026-12-10 起 `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover` cron 全部停用**，脚本文件仍保留在 `/usr/local/bin/` 与 `/root/` 备查。
+
+#### 网络拓扑与 wg 域名转发（2026-12-10）
+
+- 校园网三个常用网段：**A** `10.52.0.0/14`（宿舍区）、**B** `10.48.0.0/14`（公共区）、**C** `172.21.17.0/24`。A↔B 不通，A 内部、B 内部同网段也不互通；A↔C、B↔C、C↔C、C→A、C→B 均通。
+- **中转 wrt**：C 网段 OpenWrt `172.21.17.190`，`wg.njit-fkcy.top` 的 A 记录指向它；LuCI 已从 80/443 迁到 **8080/8443**，SSH 仍在 22。
+- **宿舍 wrt**：A 网段 OpenWrt，上联 `eth3 10.54.181.17/14`（网关 `10.52.0.1`），LAN `192.168.100.1/24`；本机在该 LAN 内。
+- 转发链路（两跳）：中转 wrt 把 wan 新连接 DNAT 到 `10.54.181.17` 并 SNAT 为 `172.21.17.190` → 宿舍 wrt 把来源 `172.21.17.190` 的流量 DNAT 到 `192.168.100.14`。中转 wrt 仅保留 22/8080/8443 本机。
+- 持久化：中转 wrt=`/etc/co-wg-forward.sh`（挂在 `/etc/init.d/firewall` 的 start/reload/restart 之后）；宿舍 wrt=`uci firewall` 的 `co-wg-portal`（fw4 DNAT）。
+- 验证：`https://wg.njit-fkcy.top/` 200（证书 `CN=wg.njit-fkcy.top`，2027-01-19 到期）、`/update/njitmcl.json` 200、`/modpacks/_launcher/v2.3.6/PCL-NJITMCL.exe` 200（7,942,144 B）。
 
 #### 服务清单（systemd）
 
@@ -56,13 +65,15 @@
 | `nginx.service` | 80、443 | WG 门户反代 + `/modpacks/` 静态分发 | `/etc/nginx/sites-available/wg-portal` |
 | `website.service` | 3001（node） | **WireGuard 门户网站后端**（自研 Express 应用） | `/opt/website/网站/server.js`、`用户数据/` |
 | `wg-quick@wg0` | 51820/udp | WireGuard 组网 | `/etc/wireguard/wg0.conf` |
-| `ddns-go.service` | 9876（本机） | `wifi.njit-fkcy.top` 动态 DNS | `/var/lib/ddns-go/.ddns_go_config.yaml` |
+| `ddns-go.service` | 9876（本机） | `wifi.njit-fkcy.top` 动态 DNS | **2026-12-10 已停用**（配置仍在 `/var/lib/ddns-go/`） |
 | `natfrp.service` | 7102（本机） | 樱花（SakuraFrp）内网穿透 | `/etc/natfrp/config.json` |
-| `cron`（`/etc/cron.d/mua-failover`） | — | 每 2 分钟检测 WiFi、双出口故障转移 | `/usr/local/bin/{mua-failover,update-routes}.sh` |
+| ~~`cron`（`/etc/cron.d/mua-failover`）~~ | — | 每 2 分钟检测 WiFi、双出口故障转移 | **2026-12-10 已移除**（备份在 `/root/cleanup-20261210204849/`） |
+| ~~`campus-net-guard.timer`~~ | — | 校园网认证守卫 | **2026-12-10 已停用** |
+| ~~`fix-asymmetric-route.timer`~~ | — | WiFi 回程非对称路由修复 | **2026-12-10 已停用** |
 | `ssh.service` | 22 | 运维入口 | `/etc/ssh/sshd_config` |
 | `nftables.service` | — | 防火墙 | `/etc/nftables.conf` |
 | `exim4.service` | 25（本机） | 系统邮件（默认） | — |
-| `wifi-usb-reset.service` | — | USB WiFi 复位 | — |
+| ~~`wifi-usb-reset.service`~~ | — | USB WiFi 复位 | **2026-12-10 已停用** |
 
 #### 核心服务是怎么实现的
 
@@ -104,7 +115,7 @@
 4. **整合包 / 启动器分发（静态）**详情见下方「目录职责」。
 
 5. **启动器自更新清单**
-   - 内网侧旧清单 `/opt/website/网站/update/njitmcl.json`：`2.99.1.0` / `versionCode 415` / sha256，指向 `wg.njit-fkcy.top/update/PCL-NJITMCL-2.99.1.0.exe`（6,020,608 B）。
+   - 内网侧清单 `/opt/website/网站/update/njitmcl.json`：**2026-12-10 已同步为 `2.3.6` / `versionCode 479`**，`url` 指向 `wg.njit-fkcy.top/modpacks/_launcher/v2.3.6/PCL-NJITMCL.exe`（7,942,144 B）；旧版 `2.99.1.0 / 415` 已被覆盖。
    - 公网侧现役清单 `<https://njitmc.club/update/njitmcl.json>`：`1.6.2` / `450`（见 §1.3）。
 
 6. **ddns-go**——把 WiFi 出口动态 IP 映射成域名
@@ -113,7 +124,7 @@
 7. **SakuraFrp（natfrp）**——把内网服务穿透到公网
    - 樱花内网穿透客户端（`natfrp-service` + `frpc`），隧道 ID `28996239`（`auto_start_tunnels`）。`frpc --stdin_config` 表示隧道清单从樱花云端下发，本地 `/etc/natfrp/config.json` 只存 token / 隧道 id / 远程管理 key（凭据只记位置）。
 
-8. **双出口故障转移（update-routes.sh + mua-failover.sh）**
+8. **双出口故障转移（update-routes.sh + mua-failover.sh）**（**2026-12-10 起已停用**，仅保留脚本与备份）
    - `update-routes.sh`：把 **DNS 服务器、MUA 皮肤站、樱花节点/API、各 DDNS 服务商**的域名解析成 `/32` 主机路由强制走 wlan0，其余流量走 eth0（默认路由表）。/32 清单实时写 `/run/ddns-wifi-routes.list`。
    - `mua-failover.sh`：`cron` 每 2 分钟跑一次；ping `223.5.5.5` 判断 WiFi 是否出网，WiFi 断了就清掉 wlan0 的路由/表/iptables 规则，改走 eth0；恢复则调 `update-routes.sh` 重建。
    - 校园网认证有 `campus_login.py`（`update-routes.sh` 注释提及，绑定 wlan0 源 IP）。
@@ -125,12 +136,12 @@
 |---|---|---|
 | `/var/www/modpacks/` | 整合包与存档镜像根目录 | **11G** |
 | `/var/www/modpacks/<服务器ID>/` | 该服务器的 `.mrpack` 与 `saves/` 存档 | **12 个目录**：`changzhu` 1.3G、`cjzd` 2.1G、`hello-xzc` 2.6G、`wxcs` 1.8G、`zshh` 853M、`thefool` 707M、`tfcr2` 467M、`vanilla-age` 352M、`hgjh` 91M、`lgg` 65M、`mechanomania-aero-0012` 5.8M、`hardcore-tech` 3.0M |
-| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **42 个版本**（`v1.0.3` ～ `v2.1.3`），`_launcher/` 合计 **989M**（2026-11-14 实测） |
+| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 起每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **49 个版本**（`v1.0.3` ～ `v2.3.6`，2026-12-10 补 `v2.3.6`） |
 | `/var/www/modpacks/_launcher/_source/v<版本>/` | 源码快照 tar.gz + SHA256 | `v1.5.6`：tar.gz 13,325,094 B；`v1.6.0`：tar.gz 13,326,649 B、sha256 `ea5ad4558ab06f48d21714e54dcc45d6665bced91345cd84ea1b61d94ae9a264`、`SHA256.txt` 98 B |
 | `/opt/website/网站/` | 门户站点根（服务端 + 前端 + 文档 + 用户数据 + 更新清单） | 19M |
 | `/opt/website/网站/server.js` | 门户后端主文件（含路由/常量/密钥） | 见上 |
 | `/opt/website/网站/用户数据/` | `users.json`/`pool.json`/`port_forwards.json`/`allowed_ports.json` | 门户运行时数据 |
-| `/opt/website/网站/update/` | 启动器自更新清单 + exe | `njitmcl.json` + `PCL-NJITMCL-2.99.1.0.exe` |
+| `/opt/website/网站/update/` | 启动器自更新清单 + 安装包 | `njitmcl.json`（2.3.6 / 479，2026-12-10 同步）+ `PCL-NJITMCL-2.3.6.zip` |
 | `/opt/website/网站/docs/` | 社团文档副本（提交侧，不参与网站运行） | 11 个条目（含本手册、7 份日志、OAuth 方案） |
 | `/opt/website/客户端配置/` | 生成的 `.conf`（`<用户名>/`、`_pool/`） | 组网配置副本 |
 | `/opt/website/公共资源/` | 公共下载库（Java、RustDesk、WireGuard、系统镜像、MC 客户端） | 18G |
@@ -151,6 +162,8 @@
 > 数据为 2026-11-04 经 **SSH（root@120.26.205.237）实测** + 之前的 HTTP/socket 探测。
 > 
 > **2026-11-30 复查补注**：公网 IP 已变为 `106.14.125.170`（内网 `172.24.18.79`），`njitmc.club` 现在 **301** 到 `www.njit-fkcy.top`；nginx 站点配置为 `/etc/nginx/sites-enabled/www.njit-fkcy.top`（另有 `njitmc-redirect`、`test.njit-fkcy.top`）。下文表格中除 IP 外的数字仍是 11-04 的实测值，未逐项复测。
+>
+> **2026-12-10 复查**：`www.njit-fkcy.top` 仍解析到 `106.14.125.170`，`nginx/1.22.1` 返回 200；公网更新清单 `https://www.njit-fkcy.top/update/njitmcl.json` 为 `2.3.6 / 479`，与内网源一致。
 
 | 项目 | 实测值 |
 |---|---|
@@ -222,7 +235,7 @@
 | 防火墙规则 | `/etc/nftables.conf`；快照 `/root/netbak/` | 历史 iptables 备份也在 netbak |
 | 整合包镜像 | `/var/www/modpacks/<服务器ID>/` | 12 个目录 + `saves/` |
 | 启动器版本镜像 | `/var/www/modpacks/_launcher/v<版本>/`、`_source/` | 34 个版本 |
-| 启动器自更新清单（内网旧版） | `/opt/website/网站/update/njitmcl.json` | 2.99.1.0；现役清单在公网 njitmc.club |
+| 启动器自更新清单（内网） | `/opt/website/网站/update/njitmcl.json` | **2.3.6 / 479（2026-12-10 同步）**；公网清单见 `www.njit-fkcy.top/update/njitmcl.json` |
 | 公共资源库 | `/opt/website/公共资源/` | Java/RustDesk/系统镜像/MC 客户端 |
 | 门户/资源/整站历史备份 | `/root/website_backup_.tar.gz`（19G）、`/root/netbak/`、`wg0.conf*`、`server.js.bak*` | 改动前先看有无现成备份 |
 | 系统盘/分区 | `lsblk -f`、`df -h` | sda3 228G（22%） |
@@ -273,8 +286,8 @@ njitmc-changelog/
     ├── …
     ├── 2026-11-28.md
     ├── 2026-11-30.md
-    ├── 2026-12-01.md … 2026-12-07.md
-    └──                     （截至 2026-12-09 共 25 份）
+    ├── 2026-12-01.md … 2026-12-10.md
+    └──                     （截至 2026-12-10 共 28 份）
 ```
 
 本文件另有副本：内网服务器 `/opt/website/网站/docs/组织仓库与服务器手册.md`、官网仓库 `njitmc-website/docs/`。
@@ -321,6 +334,7 @@ njitmc-changelog/
 | 2026-12-04 | 官网 | 共研空间全量代码审查：P0 8 / P1 20 / P2 25 / 重复实现 12 组逐项处理（机器人令牌、审核越权、登录限速、CSRF、邮件 Host 等）；社团资讯后台支持上传视频；发布共研空间宣传片公告 | [changes/2026-12-04.md](changes/2026-12-04.md) |
 | 2026-12-06 | 官网 / 运维 | 请假审核按教室拆分（同班跨教室各自可见可审）；名单导入 / 自动分教室 / 导出；测试站演示一键重置；待审请假排除已点名请假；`test.njitmc.club` 301 整改；待审计数口径统一；请假列表按班级教室判定可见；请假去重与群消息撤回同步；补假条与销假支持 @机器人并合并为三态卡片 | [changes/2026-12-06.md](changes/2026-12-06.md) |
 | 2026-12-07 | 官网 | 请假图片与文字分两条消息按 5 分钟窗口配对；解析不出姓名不再静默丢失；当天有假条即全天请假并锁定（修复 8 处「假+旷」冲突）；补假条改为手动登记与手动销假；待审可见性修正；待补假条可改类型；请假可改状态、二级管理员可选周导出、汇总与导出按天合并 | [changes/2026-12-07.md](changes/2026-12-07.md) |
+| 2026-12-10 | 内网服务器 / 网络 | **wg 服务器迁到宿舍**：`172.21.17.188` → `192.168.100.14`，原位置换为中转 OpenWrt（`wg.njit-fkcy.top` → `172.21.17.190`）；两跳转发（中转 wrt DNAT→`10.54.181.17`，宿舍 wrt DNAT→`192.168.100.14`），中转 wrt 的 LuCI 迁到 `8080/8443`；内网源同步启动器 **2.3.6 / 479**（`_launcher/v2.3.6` + 清单）；停用 `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover` | [changes/2026-12-10.md](changes/2026-12-10.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
@@ -370,8 +384,8 @@ curl -s https://njitmc.club/app.js | grep -o '1\.5\.[0-9]' | sort | uniq -c
 curl -o /dev/null -w '%{http_code}\n' -r 0-1023 <GitHub 直链>   # 302
 curl -o /dev/null -w '%{http_code}\n' -r 0-1023 <中转/内网链接>  # 206
 
-# 内网服务器（组网内）
-ssh root@172.21.17.188 'wg show wg0 | grep -c "^peer:"; du -sh /var/www/modpacks /var/www/modpacks/_launcher; ls -1 /var/www/modpacks/_launcher | grep -vc _source; systemctl is-active website natfrp ddns-go nginx'
+# 内网服务器（宿舍网段）
+ssh root@192.168.100.14 'wg show wg0 | grep -c "^peer:"; du -sh /var/www/modpacks /var/www/modpacks/_launcher; ls -1 /var/www/modpacks/_launcher | grep -vc _source; systemctl is-active website natfrp nginx'
 ```
 
 
