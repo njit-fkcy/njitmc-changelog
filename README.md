@@ -134,9 +134,10 @@
 
 | 路径 | 内容 | 现状 |
 |---|---|---|
-| `/var/www/modpacks/` | 整合包与存档镜像根目录 | **11G** |
-| `/var/www/modpacks/<服务器ID>/` | 该服务器的 `.mrpack` 与 `saves/` 存档 | **12 个目录**：`changzhu` 1.3G、`cjzd` 2.1G、`hello-xzc` 2.6G、`wxcs` 1.8G、`zshh` 853M、`thefool` 707M、`tfcr2` 467M、`vanilla-age` 352M、`hgjh` 91M、`lgg` 65M、`mechanomania-aero-0012` 5.8M、`hardcore-tech` 3.0M |
-| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 起每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **49 个版本**（`v1.0.3` ～ `v2.3.6`，2026-12-10 补 `v2.3.6`） |
+| `/var/www/modpacks/` | 整合包与存档镜像根目录 | **13G**（2026-12-10 实测；磁盘 59G/228G） |
+| `/var/www/modpacks/<服务器ID>/` | 该服务器的 `.mrpack` 与 `saves/` 存档 | **12 个目录**：`changzhu` 1.7G、`cjzd` 2.1G、`hello-xzc` 2.6G、`wxcs` 1.8G、`zshh` 853M、`thefool` 707M、`tfcr2` 467M、`vanilla-age` 352M、`hgjh` 91M、`lgg` 65M、`mechanomania-aero-0012` 291M、`hardcore-tech` 3.0M（2026-12-10 补 `mechanomania-aero-0012/saves/world_2026-11-15_19-04-34.zip`） |
+| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 起每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **52 个版本**（`v1.0.3` ～ `v2.3.6`），`_launcher/` 合计 1.5G（2026-12-10 补齐 `v1.0.4`、`v2.0.2`、`v2.3.2`） |
+| `/var/www/modpacks/_tools/` | 启动器联机组件 | `frpc-0.72.0.exe`（17,431,040 B），客户端联机首次使用的内网首选源 |
 | `/var/www/modpacks/_launcher/_source/v<版本>/` | 源码快照 tar.gz + SHA256 | `v1.5.6`：tar.gz 13,325,094 B；`v1.6.0`：tar.gz 13,326,649 B、sha256 `ea5ad4558ab06f48d21714e54dcc45d6665bced91345cd84ea1b61d94ae9a264`、`SHA256.txt` 98 B |
 | `/opt/website/网站/` | 门户站点根（服务端 + 前端 + 文档 + 用户数据 + 更新清单） | 19M |
 | `/opt/website/网站/server.js` | 门户后端主文件（含路由/常量/密钥） | 见上 |
@@ -248,7 +249,7 @@
 | 双出口路由/故障转移 | `/usr/local/bin/{update-routes,mua-failover}.sh`；cron `/etc/cron.d/mua-failover` | /32 清单 `/run/ddns-wifi-routes.list`；日志 `/var/log/mua-failover.log` |
 | 防火墙规则 | `/etc/nftables.conf`；快照 `/root/netbak/` | 历史 iptables 备份也在 netbak |
 | 整合包镜像 | `/var/www/modpacks/<服务器ID>/` | 12 个目录 + `saves/` |
-| 启动器版本镜像 | `/var/www/modpacks/_launcher/v<版本>/`、`_source/` | 34 个版本 |
+| 启动器版本镜像 | `/var/www/modpacks/_launcher/v<版本>/`、`_source/` | 52 个版本（2026-12-10 实测） |
 | 启动器自更新清单（内网） | `/opt/website/网站/update/njitmcl.json` | **2.3.6 / 479（2026-12-10 同步）**；公网清单见 `www.njit-fkcy.top/update/njitmcl.json` |
 | 公共资源库 | `/opt/website/公共资源/` | Java/RustDesk/系统镜像/MC 客户端 |
 | 门户/资源/整站历史备份 | `/root/website_backup_.tar.gz`（19G）、`/root/netbak/`、`wg0.conf*`、`server.js.bak*` | 改动前先看有无现成备份 |
@@ -351,7 +352,7 @@ njitmc-changelog/
 | 2026-12-04 | 官网 | 共研空间全量代码审查：P0 8 / P1 20 / P2 25 / 重复实现 12 组逐项处理（机器人令牌、审核越权、登录限速、CSRF、邮件 Host 等）；社团资讯后台支持上传视频；发布共研空间宣传片公告 | [changes/2026-12-04.md](changes/2026-12-04.md) |
 | 2026-12-06 | 官网 / 运维 | 请假审核按教室拆分（同班跨教室各自可见可审）；名单导入 / 自动分教室 / 导出；测试站演示一键重置；待审请假排除已点名请假；`test.njitmc.club` 301 整改；待审计数口径统一；请假列表按班级教室判定可见；请假去重与群消息撤回同步；补假条与销假支持 @机器人并合并为三态卡片 | [changes/2026-12-06.md](changes/2026-12-06.md) |
 | 2026-12-07 | 官网 | 请假图片与文字分两条消息按 5 分钟窗口配对；解析不出姓名不再静默丢失；当天有假条即全天请假并锁定（修复 8 处「假+旷」冲突）；补假条改为手动登记与手动销假；待审可见性修正；待补假条可改类型；请假可改状态、二级管理员可选周导出、汇总与导出按天合并 | [changes/2026-12-07.md](changes/2026-12-07.md) |
-| 2026-12-10 | 内网 / 官网 / 联机 | wg 服务器搬到宿舍 `192.168.100.14` 并完成两跳转发；校园网组件停用；内网源同步启动器 2.3.6；**frp 改造：25565 固定映射（不进房间池）作为官服内网入口，`.14` 新增 frpc-mc，中控校内节点改 `wg.njit-fkcy.top`，官网 network 地址超时改 unknown** | [changes/2026-12-10.md](changes/2026-12-10.md) |
+| 2026-12-10 | 内网 / 官网 / 联机 | wg 服务器搬到宿舍 `192.168.100.14` 并完成两跳转发；校园网组件停用；内网源同步启动器 2.3.6；**frp 改造：25565 固定映射（不进房间池）作为官服内网入口，`.14` 新增 frpc-mc，中控校内节点改 `wg.njit-fkcy.top`，官网 network 地址超时改 unknown**；wg0 与 3389 下线；内网源核对补齐（存档 1 个、`frpc-0.72.0.exe`、3 个启动器版本） | [changes/2026-12-10.md](changes/2026-12-10.md) |
 | 2026-12-10 | 内网服务器 / 网络 | **wg 服务器迁到宿舍**：`172.21.17.188` → `192.168.100.14`，原位置换为中转 OpenWrt（`wg.njit-fkcy.top` → `172.21.17.190`）；两跳转发（中转 wrt DNAT→`10.54.181.17`，宿舍 wrt DNAT→`192.168.100.14`），中转 wrt 的 LuCI 迁到 `8080/8443`；内网源同步启动器 **2.3.6 / 479**（`_launcher/v2.3.6` + 清单）；停用 `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover` | [changes/2026-12-10.md](changes/2026-12-10.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
