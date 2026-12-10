@@ -33,7 +33,7 @@
 
 ### 1.2 内网服务器（WireGuard 组网、资源与整合包中枢）
 
-> 数据为 2026-11-04 经 SSH 只读实测；**2026-12-10 补注**：本机已搬到宿舍，现地址 `192.168.100.14`（宿舍网段），原位置（C 网段 `172.21.17.188`）换为一台 OpenWrt（下称「中转 wrt」，`wg.njit-fkcy.top` → `172.21.17.190`）。`wg.njit-fkcy.top` 的访问经「中转 wrt → 宿舍 wrt（`10.54.181.17`）→ 本机」两跳转发，详见下表与 `changes/2026-12-10.md`。**本机仍是社团唯一一台可 SSH 的自管服务器**，扮演「组网枢纽 + WG 门户网站 + 整合包/启动器/公共资源分发」。
+> 数据为 2026-11-04 经 SSH 只读实测；**2026-12-10 补注**：本机已搬到宿舍，现地址 `192.168.100.14`（宿舍网段），原位置（C 网段 `172.21.17.188`）换为一台 OpenWrt（下称「中转 wrt」，`wg.njit-fkcy.top` → `172.21.17.190`）。`wg.njit-fkcy.top` 的访问经「中转 wrt → 宿舍 wrt（`10.54.181.17`）→ 本机」两跳转发，详见下表与 `changes/2026-12-10.md`。**本机仍是社团唯一一台可 SSH 的自管服务器**，扮演「组网枢纽 + WG 门户网站 + 整合包/启动器/公共资源分发」。**2026-12-10 起联机主通道改为 frp（`wg0` 待退役），见本节末尾「2026-12-10 现网更正」。**
 
 #### 主机与网络全貌
 
@@ -156,6 +156,20 @@
 - 注意：镜像目录数是 12，但中控 `servers` 有 **13 条**记录（3 条在营、10 条已归档；`zhumidamaoxian` 只有记录、无镜像目录）。
 - 注意：从本机 `git clone/push github.com:443` 常被校园网出口阻断，改走 GitHub API；`api.github.com` 与 `uploads.github.com` 正常。
 
+#### 2026-12-10 现网更正（frp 联机与官服，以本节为准）
+
+| 项目 | 现网值 |
+|---|---|
+| 主机位置 | PVE（`192.168.100.11`，pve-manager 8.4.0）的 VM 102 `debian`，地址 **`192.168.100.14`**（DHCP，网关 `192.168.100.1`）；旧 `172.21.17.188` 已废弃，无 wlan0 |
+| 域名入口 | `wg.njit-fkcy.top` → 中转 wrt `172.21.17.190`；两跳：中转 wrt 全端口 DNAT→`10.54.181.17` 且 SNAT→`172.21.17.190`，宿舍 wrt `co-wg-portal` 再 DNAT→`192.168.100.14` |
+| 组网 | `wg0 10.8.0.1/13` 仍在跑但所有 peer 均无握手，**计划退役**；联机主通道已改为 frp |
+| 已停用 | `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover`、`wg-forward-check.timer`（2026-12-10） |
+| 联机 frps（校内） | `/etc/frp/frps.toml`（0.72.0）：`7000` 控制口、固定 `25565`（官服，**不在房间池**）、房间池 `30000-30199`；日志 `/var/log/frps.log` |
+| 官服固定入口 | `/etc/frp/frpc-mc.toml` + `frpc-mc.service`：`192.168.100.12:25565` → 本机 frps `25565`，开机自启；日志 `/var/log/frpc-mc.log` |
+| 社团官方 MC 服务器 | **`192.168.100.12`**（主机名 `wangxin-Debian-13`，PVE 之外的 Debian）：FarmingTales_ForgeⅡ 1.20.1，max 20；内网入口 `wg.njit-fkcy.top:25565`，公网入口 `server-changzhu.njit-fkcy.top:25565`（由该机 frpc 注册到 www 的 frps） |
+| 房间中继节点 | 中控 `GET /api/launcher/relays`：`hp`/`www`（公网）+ `campus=wg.njit-fkcy.top:7000`（`campusOnly`，校内可达） |
+| 旧 25565 DNAT | 已从 `port_forwards.json` 与 iptables `WG_FORWARD_PRE` 删除（原指向已死的 wg peer `10.10.226.170`），仅保留 `3389` |
+
 
 ### 1.3 公网服务（官网服务器）
 
@@ -251,6 +265,9 @@
 | CDN 文件管理站（file.njitmc.club） | `8.136.4.126`，密码 + TOTP 登录 | 凭据在 `发布/config.json` 的 `cdn` 段，不写本文档 |
 | CDN 对象存储与分发 | OSS Bucket `njitmc`（cn-hangzhou）；公开域名 `https://cdn.njitmc.club` | 对象路径与 `/var/www/modpacks/` 一致：`modpacks/<服务器ID>/…` |
 | 官网资源 CDN 直链 | `/var/lib/blockdimension/data/website.sqlite3` 的 `resources` → `links`（`provider=cdn`） | 后台「资源」下载来源选「社团 CDN」 |
+| 联机 frps / frpc-mc（内网中继） | `/etc/frp/frps.toml`、`/etc/frp/frpc-mc.toml`；日志 `/var/log/frps.log`、`/var/log/frpc-mc.log` | `.14`；7000 控制口，25565 官服固定，30000-30199 房间池 |
+| 社团官方 MC 服务器 | `192.168.100.12:25565` | FarmingTales 1.20.1；内网入口 `wg.njit-fkcy.top:25565`，公网 `server-changzhu.njit-fkcy.top:25565` |
+| 房间中继节点配置 | 官网站点 `social_api.py` 的 `DEFAULT_RELAY_NODES`（两站） | `hp` / `www` / `campus=wg.njit-fkcy.top:7000` |
 
 ---
 
@@ -334,6 +351,7 @@ njitmc-changelog/
 | 2026-12-04 | 官网 | 共研空间全量代码审查：P0 8 / P1 20 / P2 25 / 重复实现 12 组逐项处理（机器人令牌、审核越权、登录限速、CSRF、邮件 Host 等）；社团资讯后台支持上传视频；发布共研空间宣传片公告 | [changes/2026-12-04.md](changes/2026-12-04.md) |
 | 2026-12-06 | 官网 / 运维 | 请假审核按教室拆分（同班跨教室各自可见可审）；名单导入 / 自动分教室 / 导出；测试站演示一键重置；待审请假排除已点名请假；`test.njitmc.club` 301 整改；待审计数口径统一；请假列表按班级教室判定可见；请假去重与群消息撤回同步；补假条与销假支持 @机器人并合并为三态卡片 | [changes/2026-12-06.md](changes/2026-12-06.md) |
 | 2026-12-07 | 官网 | 请假图片与文字分两条消息按 5 分钟窗口配对；解析不出姓名不再静默丢失；当天有假条即全天请假并锁定（修复 8 处「假+旷」冲突）；补假条改为手动登记与手动销假；待审可见性修正；待补假条可改类型；请假可改状态、二级管理员可选周导出、汇总与导出按天合并 | [changes/2026-12-07.md](changes/2026-12-07.md) |
+| 2026-12-10 | 内网 / 官网 / 联机 | wg 服务器搬到宿舍 `192.168.100.14` 并完成两跳转发；校园网组件停用；内网源同步启动器 2.3.6；**frp 改造：25565 固定映射（不进房间池）作为官服内网入口，`.14` 新增 frpc-mc，中控校内节点改 `wg.njit-fkcy.top`，官网 network 地址超时改 unknown** | [changes/2026-12-10.md](changes/2026-12-10.md) |
 | 2026-12-10 | 内网服务器 / 网络 | **wg 服务器迁到宿舍**：`172.21.17.188` → `192.168.100.14`，原位置换为中转 OpenWrt（`wg.njit-fkcy.top` → `172.21.17.190`）；两跳转发（中转 wrt DNAT→`10.54.181.17`，宿舍 wrt DNAT→`192.168.100.14`），中转 wrt 的 LuCI 迁到 `8080/8443`；内网源同步启动器 **2.3.6 / 479**（`_launcher/v2.3.6` + 清单）；停用 `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover` | [changes/2026-12-10.md](changes/2026-12-10.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
