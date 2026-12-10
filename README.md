@@ -162,8 +162,8 @@
 |---|---|
 | 主机位置 | PVE（`192.168.100.11`，pve-manager 8.4.0）的 VM 102 `debian`，地址 **`192.168.100.14`**（DHCP，网关 `192.168.100.1`）；旧 `172.21.17.188` 已废弃，无 wlan0 |
 | 域名入口 | `wg.njit-fkcy.top` → 中转 wrt `172.21.17.190`；两跳：中转 wrt 全端口 DNAT→`10.54.181.17` 且 SNAT→`172.21.17.190`，宿舍 wrt `co-wg-portal` 再 DNAT→`192.168.100.14` |
-| 组网 | `wg0 10.8.0.1/13` 仍在跑但所有 peer 均无握手，**计划退役**；联机主通道已改为 frp |
-| 已停用 | `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover`、`wg-forward-check.timer`（2026-12-10） |
+| 组网 | `wg0` 已于 2026-12-10 下线（`wg-quick@wg0` inactive/disabled，UDP `51820` 不再监听）；联机主通道为 frp |
+| 已停用 | `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover`、`wg-forward-check.timer`、`wg-quick@wg0`（2026-12-10） |
 | 联机 frps（校内） | `/etc/frp/frps.toml`（0.72.0）：`7000` 控制口、固定 `25565`（官服，**不在房间池**）、房间池 `30000-30199`；日志 `/var/log/frps.log` |
 | 官服固定入口 | `/etc/frp/frpc-mc.toml` + `frpc-mc.service`：`192.168.100.12:25565` → 本机 frps `25565`，开机自启；日志 `/var/log/frpc-mc.log` |
 | 社团官方 MC 服务器 | **`192.168.100.12`**（主机名 `wangxin-Debian-13`，PVE 之外的 Debian）：FarmingTales_ForgeⅡ 1.20.1，max 20；内网入口 `wg.njit-fkcy.top:25565`，公网入口 `server-changzhu.njit-fkcy.top:25565`（由该机 frpc 注册到 www 的 frps） |
