@@ -20,11 +20,11 @@
 
 | 仓库 | 可见性 | 作用 | 最新版本 / 统计 | 最近推送 | 维护时机 |
 |---|---|---|---|---|---|
-| [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md` 与 `source/` | **53 个 Release / 408 个资产 / 83 个 tag**（每版含 `v<版本>-source`）；最新 **v2.3.7**（480，2026-12-20） | 2026-12-24 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
+| [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md` 与 `source/` | **54 个 Release / 410 个资产 / 85 个 tag**（每版含 `v<版本>-source`）；最新 **v3.0.0**（481，2026-12-24） | 2026-12-24 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
 | [PCL-NJITMCL-Modpacks](https://github.com/njit-fkcy/PCL-NJITMCL-Modpacks) | 公开 | **整合包与存档发布仓库**：每个整合包 / 存档是一个 Release，资产为 `.zip` / `.mrpack`、增量补丁与分片 | **19 个 Release / 43 个资产 / 19 个 tag**（12 整合包 + 7 存档）；最新 `saves-mechanomania-aero-0012`（2026-11-20） | 2026-11-20 | 开新包 / 改包：新建 Release、上传补丁、登记中控 |
 | [njitmcl-tools](https://github.com/njit-fkcy/njitmcl-tools) | 公开 | **发布工具仓库**：根目录 `README.md` + `njitmcl-publisher.py`；`latest` Release 固定 3 资产（py / `publisher.json` / `config.example.json`） | 1 个 Release（`latest`）/ 3 个资产 / 1 个 tag | 2026-11-04 | 工具改动：递增 `PUBLISHER_VERSION_CODE`、覆盖 `latest` 同名资产 |
 | [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-24 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
-| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-24（皮肤站入口与门禁、登录回跳与审查修复、社团统一身份与功能解锁）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-24 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；文档同步 |
+| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-24（皮肤站入口与门禁、登录回跳与审查修复、社团统一身份与功能解锁、启动器 3.0.0 下载页）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-24 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；2026-12-24 启动器 3.0.0 下载页与脚本戳 `20261224d`；文档同步 |
 | [njitmc-fkcy](https://github.com/njit-fkcy/njitmc-fkcy) | 公开 | **组织主页仓库**：社团介绍与组织级说明 | 1 个 Release / 1 个资产 / 1 个 tag，`v1.0.0` | 2026-08-13 | 社团介绍变更时 |
 | [njitmcl-plugins](https://github.com/njit-fkcy/njitmcl-plugins) | 公开 | **插件市场**：`plugins.json` 索引 + 每个插件一个 Release（tag `<plugin-id>-v<version>`，zip 内含 `plugin.json`） | 2 个 Release / 3 个资产 / 2 个 tag；最新 `gh-dns-proxy-v1.0.0` | 2026-11-10 | 上架插件：建 Release、传 zip、更新 `plugins.json` |
 
@@ -115,8 +115,8 @@
 4. **整合包 / 启动器分发（静态）**详情见下方「目录职责」。
 
 5. **启动器自更新清单**
-   - 内网侧清单 `/opt/website/网站/update/njitmcl.json`：**2026-12-20 已同步为 `2.3.7` / `versionCode 480`**，`url` 指向 `wg.njit-fkcy.top/modpacks/_launcher/v2.3.7/PCL-NJITMCL.exe`（7,921,152 B）；旧版 `2.99.1.0 / 415` 已被覆盖。
-   - 公网侧现网清单 `<https://www.njit-fkcy.top/update/njitmcl.json>`：**2026-12-20 实测 `2.3.7` / `480`**（见 §1.3）。
+   - 内网侧清单 `/opt/website/网站/update/njitmcl.json`：**2026-12-24 已同步为 `3.0.0` / `versionCode 481`**，`url` 指向 `wg.njit-fkcy.top/modpacks/_launcher/v3.0.0/PCL-NJITMCL.exe`（7,945,728 B）；旧版 `2.99.1.0 / 415` 已被覆盖。
+   - 公网侧现网清单 `<https://www.njit-fkcy.top/update/njitmcl.json>`：**2026-12-24 实测 `3.0.0` / `481`**（见 §1.3）。
 
 6. **ddns-go**——把 WiFi 出口动态 IP 映射成域名
    - 把 `wlan0` 的当前 IP 通过**阿里云 DNS**（alidns）更新到 `wifi.njit-fkcy.top` 的 A 记录；探测频率 `-f 600`（300s）。密钥在 config，凭据只记位置。
@@ -136,13 +136,13 @@
 |---|---|---|
 | `/var/www/modpacks/` | 整合包与存档镜像根目录 | **13G**（2026-12-10 实测；磁盘 59G/228G） |
 | `/var/www/modpacks/<服务器ID>/` | 该服务器的 `.mrpack` 与 `saves/` 存档 | **12 个目录**：`changzhu` 1.7G、`cjzd` 2.1G、`hello-xzc` 2.6G、`wxcs` 1.8G、`zshh` 853M、`thefool` 707M、`tfcr2` 467M、`vanilla-age` 352M、`hgjh` 91M、`lgg` 65M、`mechanomania-aero-0012` 291M、`hardcore-tech` 3.0M（2026-12-10 补 `mechanomania-aero-0012/saves/world_2026-11-15_19-04-34.zip`） |
-| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 起每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **53 个版本**（`v1.0.3` ～ `v2.3.7`；2026-12-20 新增 `v2.3.7`，2026-12-10 补齐 `v1.0.4`、`v2.0.2`、`v2.3.2`） |
+| `/var/www/modpacks/_launcher/v<版本>/` | 启动器镜像：**2.1.x 起每版 2 个条目**（exe + 完整 zip），1.x 为 10 个 | **54 个版本**（`v1.0.3` ～ `v3.0.0`；2026-12-24 新增 `v3.0.0`，2026-12-20 新增 `v2.3.7`，2026-12-10 补齐 `v1.0.4`、`v2.0.2`、`v2.3.2`） |
 | `/var/www/modpacks/_tools/` | 启动器联机组件 | `frpc-0.72.0.exe`（17,431,040 B），客户端联机首次使用的内网首选源 |
 | `/var/www/modpacks/_launcher/_source/v<版本>/` | 源码快照 tar.gz + SHA256 | `v1.5.6`：tar.gz 13,325,094 B；`v1.6.0`：tar.gz 13,326,649 B、sha256 `ea5ad4558ab06f48d21714e54dcc45d6665bced91345cd84ea1b61d94ae9a264`、`SHA256.txt` 98 B |
 | `/opt/website/网站/` | 门户站点根（服务端 + 前端 + 文档 + 用户数据 + 更新清单） | 19M |
 | `/opt/website/网站/server.js` | 门户后端主文件（含路由/常量/密钥） | 见上 |
 | `/opt/website/网站/用户数据/` | `users.json`/`pool.json`/`port_forwards.json`/`allowed_ports.json` | 门户运行时数据 |
-| `/opt/website/网站/update/` | 启动器自更新清单 + 安装包 | `njitmcl.json`（2.3.7 / 480，2026-12-20 同步）+ `PCL-NJITMCL-2.3.7.zip` |
+| `/opt/website/网站/update/` | 启动器自更新清单 + 安装包 | `njitmcl.json`（3.0.0 / 481，2026-12-24 同步）+ 旧版遗留 `PCL-NJITMCL-2.99.1.0.exe` |
 | `/opt/website/网站/docs/` | 社团文档副本（提交侧，不参与网站运行） | 11 个条目（含本手册、7 份日志、OAuth 方案） |
 | `/opt/website/客户端配置/` | 生成的 `.conf`（`<用户名>/`、`_pool/`） | 组网配置副本 |
 | `/opt/website/公共资源/` | 公共下载库（Java、RustDesk、WireGuard、系统镜像、MC 客户端） | 18G |
@@ -183,6 +183,8 @@
 > **2026-12-17 新增服务**：本机新增 neural-memory 自托管服务端（入口 `https://nmem.njit-fkcy.top`，**仅 API Key 鉴权**；`nmem serve` 监听 `127.0.0.1:8000`；共享 MCP `nmem-mcp --http 8765`，端点 `https://nmem.njit-fkcy.top/mcp`；数据 `/var/lib/neural-memory`），详见 [changes/2026-12-17.md](changes/2026-12-17.md)。
 >
 > **2026-12-20 发布**：启动器 **2.3.7 / 480** 上线（GitHub Release、内网镜像、CDN、官网 `/var/www/update` 与内网 `njitmcl.json` 同步；公网与内网清单均为 wg → www 双源），详见 [changes/2026-12-20.md](changes/2026-12-20.md)。
+>
+> **2026-12-24 发布**：启动器 **3.0.0 / 481** 上线（社团统一身份 OAuth 登录、按学生验证资格切换皮肤站/官网认证、启动热切与设备令牌一致性校验；GitHub Release、源码 tag `v3.0.0-source`、内网镜像、CDN、官网 `/var/www/update` 与旧站清单、两站 `app.js`/`index.html` 同步），详见 [changes/2026-12-24.md](changes/2026-12-24.md)。
 
 | 项目 | 实测值 |
 |---|---|
@@ -253,8 +255,8 @@
 | 双出口路由/故障转移 | `/usr/local/bin/{update-routes,mua-failover}.sh`；cron `/etc/cron.d/mua-failover` | /32 清单 `/run/ddns-wifi-routes.list`；日志 `/var/log/mua-failover.log` |
 | 防火墙规则 | `/etc/nftables.conf`；快照 `/root/netbak/` | 历史 iptables 备份也在 netbak |
 | 整合包镜像 | `/var/www/modpacks/<服务器ID>/` | 12 个目录 + `saves/` |
-| 启动器版本镜像 | `/var/www/modpacks/_launcher/v<版本>/`、`_source/` | 53 个版本（2026-12-20 实测，含 `v2.3.7`） |
-| 启动器自更新清单（内网） | `/opt/website/网站/update/njitmcl.json` | **2.3.7 / 480（2026-12-20 同步）**；公网清单见 `www.njit-fkcy.top/update/njitmcl.json` |
+| 启动器版本镜像 | `/var/www/modpacks/_launcher/v<版本>/`、`_source/` | 54 个版本（2026-12-24 实测，含 `v3.0.0`） |
+| 启动器自更新清单（内网） | `/opt/website/网站/update/njitmcl.json` | **3.0.0 / 481（2026-12-24 同步）**；公网清单见 `www.njit-fkcy.top/update/njitmcl.json` |
 | 公共资源库 | `/opt/website/公共资源/` | Java/RustDesk/系统镜像/MC 客户端 |
 | 门户/资源/整站历史备份 | `/root/website_backup_.tar.gz`（19G）、`/root/netbak/`、`wg0.conf*`、`server.js.bak*` | 改动前先看有无现成备份 |
 | 系统盘/分区 | `lsblk -f`、`df -h` | sda3 228G（22%） |
@@ -310,8 +312,8 @@ njitmc-changelog/
     ├── …
     ├── 2026-11-28.md
     ├── 2026-11-30.md
-    ├── 2026-12-01.md … 2026-12-23.md
-    └──                     （截至 2026-12-23 共 30 份）
+    ├── 2026-12-01.md … 2026-12-24.md
+    └──                     （截至 2026-12-24 共 31 份）
 ```
 
 本文件另有副本：内网服务器 `/opt/website/网站/docs/组织仓库与服务器手册.md`、官网仓库 `njitmc-website/docs/`。
@@ -363,7 +365,7 @@ njitmc-changelog/
 | 2026-12-17 | 公网服务器 / 新服务 | **官网机新增 neural-memory 4.65.1 自托管服务端**：`/opt/neural-memory/venv` + systemd `neural-memory.service`（`127.0.0.1:8000`）与 `neural-memory-mcp.service`（`127.0.0.1:8765`，共享 HTTP MCP）+ 数据 `/var/lib/neural-memory`；`https://nmem.njit-fkcy.top`（通配证书，**仅 API Key 鉴权**；dashboard 的 GET 由 nginx 注入 key 公开只读）；MCP 端点 `/mcp`；无 key 401、`X-API-Key` 与 Bearer 均 200、MCP 初始化与 `tools/list` 通过，写入与检索验证通过，测试数据已清理 | [changes/2026-12-17.md](changes/2026-12-17.md) |
 | 2026-12-20 | 启动器 / 官网 | **发布 2.3.7 / 480**：启动器内社团徽标更新为官网新版徽标，修复直链下载无超时、协议下载失败仍按成功读取、offline 网络地址被剔除、加载耗时统计与错误报告缺 MC 版本等问题，合并重复实现；GitHub Release（2 资产）、内网镜像（直连 `.14`）、CDN、官网 `/var/www/update` 与清单（wg → www 双源）同步。**官网 2026-12-20 审查修复与 OAuth 统一**：共研空间批量考勤保存、限流器 / SMTP / CSRF 派生统一、后台发布校验顺序修正、`modern_site.Response` 导入修复；OAuth 授权门户复用官网登录弹窗并新增 `/oauth/revoke` 与客户端管理工具。**两站已部署并验证**；本机断网，GitHub 提交经官方服务器 API 完成 | [changes/2026-12-20.md](changes/2026-12-20.md) |
 | 2026-12-23 | 官网 / 启动器 | **社团统一身份与功能解锁**：`accounts.sqlite3` 新增解锁/学生认证/官网角色/皮肤来源表，存量账号全部标记 `legacy_full`（正式 50 / 测试 3），新账号绑定正版或学生验证通过二者之一解锁全部功能；注册后引导 + 个人中心上传学生证/学信网截图/录取通知书，服务器不保存图片，调用 DeepSeek `deepseek-flash` 一次性判断（Key 后台可改，存 `$DATA_DIR/student_verify.json` 600）；皮肤可选正版/MUA/上传并用于头像与游戏内；新增 `/api/yggdrasil/*` Yggdrasil 认证/会话/材质服务；下载与社团功能接口加解锁门禁；启动器源码新增「社团账号」登录、正版/MUA 已绑官网自动登录与设备令牌、下载门禁适配（未升版未发布）；两站已部署验证（详见 [changes/2026-12-23.md](changes/2026-12-23.md)） | [changes/2026-12-23.md](changes/2026-12-23.md) |
-| 2026-12-24 | 官网 / 皮肤站 / 启动器 | **皮肤站入口与门禁 + 启动器内测源码同步**：官网导航新增「皮肤站」并加学生验证门禁，已验证账号改为手动点击按钮进入，修复返回键残留、启动器登录回跳、会话检查失败误报（`app.js` 版本 `20261224c`）；皮肤站 FontAwesome 改本地托管修复加载慢、修复移动端首页导航栏错位；启动器统一 NJIT OAuth 登录、按验证资格切换皮肤站/官网认证并支持启动热切与设备令牌一致性校验，修复 `NjitAuthMode` 未注册启动崩溃与登录历史越界，重做图标与启动闪屏，新增头像身份小字；内测源码提交推送 `PCL-NJITMCL` `main` `8577e8a`（未升版未发布，仍 2.3.7 / 480） | [changes/2026-12-24.md](changes/2026-12-24.md) |
+| 2026-12-24 | 官网 / 皮肤站 / 启动器 | **皮肤站入口与门禁 + 启动器 3.0.0 / 481 发布**：官网导航新增「皮肤站」并加学生验证门禁，已验证账号改为手动点击按钮进入，修复返回键残留、启动器登录回跳、会话检查失败误报（`app.js` 版本 `20261224c`）；皮肤站 FontAwesome 改本地托管修复加载慢、修复移动端首页导航栏错位；启动器统一 NJIT OAuth 登录、按验证资格切换皮肤站/官网认证并支持启动热切与设备令牌一致性校验，修复 `NjitAuthMode` 未注册启动崩溃与登录历史越界，重做图标与启动闪屏，新增头像身份小字；随后升版 **3.0.0 / 481** 正式发布：GitHub Release（2 资产）、源码 tag `v3.0.0-source`、内网镜像、CDN、官网 `/var/www/update` 与旧站清单、两站 `app.js`（`20261224d`）/`index.html` 同步 | [changes/2026-12-24.md](changes/2026-12-24.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
