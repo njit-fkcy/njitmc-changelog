@@ -23,8 +23,8 @@
 | [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md` 与 `source/` | **53 个 Release / 408 个资产 / 83 个 tag**（每版含 `v<版本>-source`）；最新 **v2.3.7**（480，2026-12-20） | 2026-12-20 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
 | [PCL-NJITMCL-Modpacks](https://github.com/njit-fkcy/PCL-NJITMCL-Modpacks) | 公开 | **整合包与存档发布仓库**：每个整合包 / 存档是一个 Release，资产为 `.zip` / `.mrpack`、增量补丁与分片 | **19 个 Release / 43 个资产 / 19 个 tag**（12 整合包 + 7 存档）；最新 `saves-mechanomania-aero-0012`（2026-11-20） | 2026-11-20 | 开新包 / 改包：新建 Release、上传补丁、登记中控 |
 | [njitmcl-tools](https://github.com/njit-fkcy/njitmcl-tools) | 公开 | **发布工具仓库**：根目录 `README.md` + `njitmcl-publisher.py`；`latest` Release 固定 3 资产（py / `publisher.json` / `config.example.json`） | 1 个 Release（`latest`）/ 3 个资产 / 1 个 tag | 2026-11-04 | 工具改动：递增 `PUBLISHER_VERSION_CODE`、覆盖 `latest` 同名资产 |
-| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-20 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
-| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-20（审查修复、OAuth 统一、启动器 2.3.7 下载页与手册同步）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-20 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；文档同步 |
+| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-23 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
+| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-23（社团统一身份 Yggdrasil、学生身份验证、皮肤来源与功能解锁）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-20 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；文档同步 |
 | [njitmc-fkcy](https://github.com/njit-fkcy/njitmc-fkcy) | 公开 | **组织主页仓库**：社团介绍与组织级说明 | 1 个 Release / 1 个资产 / 1 个 tag，`v1.0.0` | 2026-08-13 | 社团介绍变更时 |
 | [njitmcl-plugins](https://github.com/njit-fkcy/njitmcl-plugins) | 公开 | **插件市场**：`plugins.json` 索引 + 每个插件一个 Release（tag `<plugin-id>-v<version>`，zip 内含 `plugin.json`） | 2 个 Release / 3 个资产 / 2 个 tag；最新 `gh-dns-proxy-v1.0.0` | 2026-11-10 | 上架插件：建 Release、传 zip、更新 `plugins.json` |
 
@@ -310,8 +310,8 @@ njitmc-changelog/
     ├── …
     ├── 2026-11-28.md
     ├── 2026-11-30.md
-    ├── 2026-12-01.md … 2026-12-20.md
-    └──                     （截至 2026-12-20 共 29 份）
+    ├── 2026-12-01.md … 2026-12-23.md
+    └──                     （截至 2026-12-23 共 30 份）
 ```
 
 本文件另有副本：内网服务器 `/opt/website/网站/docs/组织仓库与服务器手册.md`、官网仓库 `njitmc-website/docs/`。
@@ -362,6 +362,7 @@ njitmc-changelog/
 | 2026-12-10 | 内网服务器 / 网络 | **wg 服务器迁到宿舍**：`172.21.17.188` → `192.168.100.14`，原位置换为中转 OpenWrt（`wg.njit-fkcy.top` → `172.21.17.190`）；两跳转发（中转 wrt DNAT→`10.54.181.17`，宿舍 wrt DNAT→`192.168.100.14`），中转 wrt 的 LuCI 迁到 `8080/8443`；内网源同步启动器 **2.3.6 / 479**（`_launcher/v2.3.6` + 清单）；停用 `ddns-go`、`campus-net-guard`、`fix-asymmetric-route`、`wpa_supplicant`、`mua-failover` | [changes/2026-12-10.md](changes/2026-12-10.md) |
 | 2026-12-17 | 公网服务器 / 新服务 | **官网机新增 neural-memory 4.65.1 自托管服务端**：`/opt/neural-memory/venv` + systemd `neural-memory.service`（`127.0.0.1:8000`）与 `neural-memory-mcp.service`（`127.0.0.1:8765`，共享 HTTP MCP）+ 数据 `/var/lib/neural-memory`；`https://nmem.njit-fkcy.top`（通配证书，**仅 API Key 鉴权**；dashboard 的 GET 由 nginx 注入 key 公开只读）；MCP 端点 `/mcp`；无 key 401、`X-API-Key` 与 Bearer 均 200、MCP 初始化与 `tools/list` 通过，写入与检索验证通过，测试数据已清理 | [changes/2026-12-17.md](changes/2026-12-17.md) |
 | 2026-12-20 | 启动器 / 官网 | **发布 2.3.7 / 480**：启动器内社团徽标更新为官网新版徽标，修复直链下载无超时、协议下载失败仍按成功读取、offline 网络地址被剔除、加载耗时统计与错误报告缺 MC 版本等问题，合并重复实现；GitHub Release（2 资产）、内网镜像（直连 `.14`）、CDN、官网 `/var/www/update` 与清单（wg → www 双源）同步。**官网 2026-12-20 审查修复与 OAuth 统一**：共研空间批量考勤保存、限流器 / SMTP / CSRF 派生统一、后台发布校验顺序修正、`modern_site.Response` 导入修复；OAuth 授权门户复用官网登录弹窗并新增 `/oauth/revoke` 与客户端管理工具。**两站已部署并验证**；本机断网，GitHub 提交经官方服务器 API 完成 | [changes/2026-12-20.md](changes/2026-12-20.md) |
+| 2026-12-23 | 官网 / 启动器 | **社团统一身份与功能解锁**：`accounts.sqlite3` 新增解锁/学生认证/官网角色/皮肤来源表，存量账号全部标记 `legacy_full`（正式 50 / 测试 3），新账号绑定正版或学生验证通过二者之一解锁全部功能；注册后引导 + 个人中心上传学生证/学信网截图/录取通知书，服务器不保存图片，调用 DeepSeek `deepseek-flash` 一次性判断（Key 后台可改，存 `$DATA_DIR/student_verify.json` 600）；皮肤可选正版/MUA/上传并用于头像与游戏内；新增 `/api/yggdrasil/*` Yggdrasil 认证/会话/材质服务；下载与社团功能接口加解锁门禁；启动器源码新增「社团账号」登录、正版/MUA 已绑官网自动登录与设备令牌、下载门禁适配（未升版未发布）；两站已部署验证（详见 [changes/2026-12-23.md](changes/2026-12-23.md)） | [changes/2026-12-23.md](changes/2026-12-23.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
