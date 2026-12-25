@@ -185,6 +185,8 @@
 > **2026-12-20 发布**：启动器 **2.3.7 / 480** 上线（GitHub Release、内网镜像、CDN、官网 `/var/www/update` 与内网 `njitmcl.json` 同步；公网与内网清单均为 wg → www 双源），详见 [changes/2026-12-20.md](changes/2026-12-20.md)。
 >
 > **2026-12-24 发布**：启动器 **3.0.0 / 481** 上线（社团统一身份 OAuth 登录、按学生验证资格切换皮肤站/官网认证、启动热切与设备令牌一致性校验；GitHub Release、源码 tag `v3.0.0-source`、内网镜像、CDN、官网 `/var/www/update` 与旧站清单、两站 `app.js`/`index.html` 同步），详见 [changes/2026-12-24.md](changes/2026-12-24.md)。
+>
+> **2026-12-26 新增服务**：本机（www）新增 FRP 内网穿透账号平台 `https://frp.njit-fkcy.top`（nginx 443 反代 `127.0.0.1:8790`，通配证书；面板 `/opt/njit-frp`、systemd `njit-frp-panel.service`；节点代理 `njit-frp-agent.service` 在 www 与 hp 均监听 `127.0.0.1:7400`；OAuth 客户端 `frp-panel`；www/hp frps 0.72.0 增加管理 API 与鉴权插件；官网 `social_api.py`/`social_store.py` 更新临时房间随机端口与 hp 优先、过载回退 www），详见 [changes/2026-12-26.md](changes/2026-12-26.md)。
 
 | 项目 | 实测值 |
 |---|---|
@@ -274,7 +276,11 @@
 | 官网资源 CDN 直链 | `/var/lib/blockdimension/data/website.sqlite3` 的 `resources` → `links`（`provider=cdn`） | 后台「资源」下载来源选「社团 CDN」 |
 | 联机 frps / frpc-mc（内网中继） | `/etc/frp/frps.toml`、`/etc/frp/frpc-mc.toml`；日志 `/var/log/frps.log`、`/var/log/frpc-mc.log` | `.14`；7000 控制口，25565 官服固定，30000-30199 房间池 |
 | 社团官方 MC 服务器 | `192.168.100.12:25565` | FarmingTales 1.20.1；内网入口 `wg.njit-fkcy.top:25565`，公网 `server-changzhu.njit-fkcy.top:25565` |
-| 房间中继节点配置 | 官网站点 `social_api.py` 的 `DEFAULT_RELAY_NODES`（两站） | `hp` / `www` / `campus=wg.njit-fkcy.top:7000` |
+| 房间中继节点配置 | 官网站点 `social_api.py` 的 `DEFAULT_RELAY_NODES`（两站） | `hp` / `www` / `campus=wg.njit-fkcy.top:7000`；临时房间公网入口优先 `hp`，hp 离线或带宽超过 60 Mbps 时自动回退 `www`（面板偏好接口同机判断） |
+| FRP 中继账号平台（公网 www，2026-12-26 新增） | `/opt/njit-frp/`（`panel.py`、`node_agent.py`、`mailer.py`、`templates/`、`static/`、`downloads/`、`data/frp_panel.sqlite3`）；systemd `njit-frp-panel.service`（127.0.0.1:8790）、`njit-frp-agent.service`（127.0.0.1:7400） | 入口 `https://frp.njit-fkcy.top`（nginx `sites-available/frp.njit-fkcy.top`）；官网 OAuth 客户端 `frp-panel` + 管理员密码 + TOTP；超管 `xwan5840`（8697）不可移除；日志 `journalctl -u njit-frp-panel -u njit-frp-agent`、`/var/log/nginx/frp-panel.*.log` |
+| FRP 节点代理配置/凭据位置 | `/etc/njit-frp/panel.env`、`/etc/njit-frp/agent.env`、`/etc/frp/frps.toml`（均 600） | 含面板密钥、代理 HMAC 令牌、OAuth 客户端密钥、frps 管理 API 凭据；**明文只存服务器，不写入本文档** |
+| www / hp 联机 frps（公网中继） | www `/etc/frp/frps.toml`（`allowPorts` 含 30000-30199 房间池 + 5840-5860/25565/23007/24454/3002/3003/3010/3080 历史端口）；hp `/etc/frp/frps.toml`（仅 30000-30199）；均配置 `webServer 127.0.0.1:7500` + `[[httpPlugins]] 127.0.0.1:7400` | 日志 `/var/log/frps.log`；共享令牌仅允许历史固定端口与活跃启动器房间；per-user 令牌由面板管控 `user=<账号ID>--<令牌>`；www/hp 节点状态与代理流量由 `njit-frp-agent` 上报面板 |
+| FRP 面板备份 | www `/root/frp-platform-backup-20261226/`；hp `/root/frp-platform-backup-20261226/frps.toml` | frps.toml、nginx、social_api.py、social_store.py、oauth.sqlite3、accounts.sqlite3 |
 | neural-memory 服务端（公网官网机，2026-12-17 新增） | `/opt/neural-memory/venv`（`nmem serve --host 127.0.0.1 --port 8000`、`nmem-mcp --http 8765`）、systemd `neural-memory.service` / `neural-memory-mcp.service`、`/var/lib/neural-memory` | 入口 `https://nmem.njit-fkcy.top`、MCP 端点 `https://nmem.njit-fkcy.top/mcp`（仅 API Key / Bearer）；日志 `journalctl -u neural-memory` / `-u neural-memory-mcp`、`/var/log/nginx/nmem.*.log` |
 | neural-memory 配置与凭据位置 | `/etc/neural-memory.env`（`NEURAL_MEMORY_API_KEY`、`NMEM_MCP_TOKEN`）、`/etc/nginx/sites-available/nmem.njit-fkcy.top`、`/etc/nginx/conf.d/nmem-map.conf`（dashboard GET 只读注入 key）、`/etc/nginx/snippets/nmem-proxy.conf`、`/root/nmem-credentials.txt` | 明文凭据只存服务器，**不写入本文档**；轮换需同步 env 与 `nmem-map.conf` 后重启两服务并 reload nginx |
 
