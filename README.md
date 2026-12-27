@@ -10,23 +10,33 @@
 
 ## 一、组织与基础设施
 
-### 1.1 组织仓库总览（现存 6 个）
+### 1.1 组织仓库总览（现存 17 个）
 
-组织：<https://github.com/njit-fkcy>（2026-07-12 创建，2026-10-29 起承载发布仓库；现存 6 个：公开 5 个、私有 1 个）。
+组织：<https://github.com/njit-fkcy>（2026-07-12 创建，2026-10-29 起承载发布仓库；**2026-12-28 API 实测现存 17 个：公开 16 个、私有 1 个**；原 `njitmc-fkcy` 组织主页仓库实测已不存在；2026-12-28 新建 8 个自开发 Mod/插件仓库）。
 
 > `PCL-NJITMCL-Source` 与 `archive` 两个仓库 2026-12-09 复核时已不存在（前者源码并入 `PCL-NJITMCL/source/`，后者自建起为空），不再列入下表。
 >
-> 下表为 **2026-12-09** GitHub API 实测（Release / 资产 / tag 计数与最近推送日期）。
+> 下表前 6 个仓库的 Release / 资产 / tag 计数为 **2026-12-09** GitHub API 实测；2026-12-28 补入 `njit-hub`、`njit-ysm-sync`、`blessing-skin-njit-ysm` 与 8 个新建 Mod/插件仓库（均无 Release，最近推送 2026-12-28）。
 
 | 仓库 | 可见性 | 作用 | 最新版本 / 统计 | 最近推送 | 维护时机 |
 |---|---|---|---|---|---|
 | [PCL-NJITMCL](https://github.com/njit-fkcy/PCL-NJITMCL) | 公开 | **启动器主仓库**：二进制发布（2.1.x 每版 2 个资产：`PCL-NJITMCL.exe` + 完整 zip；1.x 为 10 个）+ **启动器源码**（`source/`）+ 发版说明。根目录只有 `README.md` 与 `source/` | **56 个 Release / 414 个资产 / 89 个 tag**（每版含 `v<版本>-source`）；最新 **v3.1.1**（483，2026-12-26） | 2026-12-26 | 发版：建 `v<版本>` Release、上传 2 资产、提交源码、打 `v<版本>-source`、同步内网与清单 |
 | [PCL-NJITMCL-Modpacks](https://github.com/njit-fkcy/PCL-NJITMCL-Modpacks) | 公开 | **整合包与存档发布仓库**：每个整合包 / 存档是一个 Release，资产为 `.zip` / `.mrpack`、增量补丁与分片 | **19 个 Release / 43 个资产 / 19 个 tag**（12 整合包 + 7 存档）；最新 `saves-mechanomania-aero-0012`（2026-11-20） | 2026-11-20 | 开新包 / 改包：新建 Release、上传补丁、登记中控 |
 | [njitmcl-tools](https://github.com/njit-fkcy/njitmcl-tools) | 公开 | **发布工具仓库**：根目录 `README.md` + `njitmcl-publisher.py`；`latest` Release 固定 3 资产（py / `publisher.json` / `config.example.json`） | 1 个 Release（`latest`）/ 3 个资产 / 1 个 tag | 2026-11-04 | 工具改动：递增 `PUBLISHER_VERSION_CODE`、覆盖 `latest` 同名资产 |
-| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-24 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
-| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-26（启动器社交事件推送挂钩 `hub_publish.py`、启动器 3.1.1 下载页 `app.js?v=20261226b`）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-26 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；2026-12-24 启动器 3.0.0 下载页与脚本戳 `20261224d`；文档同步 |
-| [njitmc-fkcy](https://github.com/njit-fkcy/njitmc-fkcy) | 公开 | **组织主页仓库**：社团介绍与组织级说明 | 1 个 Release / 1 个资产 / 1 个 tag，`v1.0.0` | 2026-08-13 | 社团介绍变更时 |
+| [njitmc-changelog](https://github.com/njit-fkcy/njitmc-changelog) | 公开 | 本仓库：按日期的变更记录 + 组织仓库与服务器手册。根目录 `README.md` + `changes/`（按日期分文件） | 0 个 Release / 0 个 tag | 2026-12-28 | 每次改动追加 `changes/<日期>.md`；仓库或服务器变化时更新本文件 |
+| [njitmc-website](https://github.com/njit-fkcy/njitmc-website) | 私有 | **官网源码**（Flask 中控 + 前端 `app.js`），同时作为 `docs/` 运维文档的 GitHub 副本 | 代码最新更新于 2026-12-27/28（统一授权控制台与教程、游玩动态合并、24h 整时、登录态 24h、TOTP 信任本设备、Mod 接入教程）；4 个 Release / 13 个资产 / 5 个 tag（最新 `v0.1.0`） | 2026-12-28 | 官网功能改动：共研空间请假 / 考勤连续迭代（12-03～12-07）、名单导入与自动分教室、演示一键重置、社团资讯后台视频；全站与邮件徽标换矢量 logo；`/guide` 导览与 AI 搜索接口（`/llms.txt`）；2026-12-20 审查修复、OAuth 登录与官网登录统一、启动器 2.3.7 下载页；2026-12-24 启动器 3.0.0 下载页与脚本戳 `20261224d`；2026-12-27 统一授权控制台/游玩动态/教程；文档同步 |
 | [njitmcl-plugins](https://github.com/njit-fkcy/njitmcl-plugins) | 公开 | **插件市场**：`plugins.json` 索引 + 每个插件一个 Release（tag `<plugin-id>-v<version>`，zip 内含 `plugin.json`） | 2 个 Release / 3 个资产 / 2 个 tag；最新 `gh-dns-proxy-v1.0.0` | 2026-11-10 | 上架插件：建 Release、传 zip、更新 `plugins.json` |
+| [njit-hub](https://github.com/njit-fkcy/njit-hub) | 公开 | 方块次元通用中控：节点 TCP+TLS 网关（24443）、本机管理 API（18290）、平台扩展（组织/服务器/权限/注册码/审计）、YSM 模型下发与 DST 公开动态 | 无 Release | 2026-12-28 | 中控/平台功能改动 |
+| [njit-ysm-sync](https://github.com/njit-fkcy/njit-ysm-sync) | 公开 | MC 服务端 YSM 模型同步模组（Forge 1.20.1），经 `njit-hub` 同步模型与玩家授权 | 线版本 1.1.1（无 Release） | 2026-12-27 | 模组改动 |
+| [blessing-skin-njit-ysm](https://github.com/njit-fkcy/blessing-skin-njit-ysm) | 公开 | Blessing Skin 插件 `njit-ysm`：YSM 模型库、上传、衣柜与选服授权 | 无 Release | 2026-12-27 | 插件改动 |
+| [njit-dst-center-bridge](https://github.com/njit-fkcy/njit-dst-center-bridge) | 公开 | **2026-12-28 新建**：DST 统计与登录 Mod（`dst_center_bridge`，Steam 创意工坊 ID `3864374752`） | Mod 2.3.1（无 Release） | 2026-12-28 | DST Mod 改动 / 工坊版本同步 |
+| [njit-dst-agent](https://github.com/njit-fkcy/njit-dst-agent) | 公开 | **2026-12-28 新建**：DST 节点 Agent（中控长连接、玩家事件上报、游戏内登录文件通道） | `dst-agent/1.1.2`（无 Release） | 2026-12-28 | Agent 改动 |
+| [njit-yggauth-bridge](https://github.com/njit-fkcy/njit-yggauth-bridge) | 公开 | **2026-12-28 新建**：MC Forge 1.20.1 模组 `njityggauth`（多源 Yggdrasil 并发认证） | 1.0.0（无 Release） | 2026-12-28 | 模组改动 |
+| [njit-uuid-bridge](https://github.com/njit-fkcy/njit-uuid-bridge) | 公开 | **2026-12-28 新建**：MC Forge 1.20.1 模组 `njituuid`（官网统一身份 UUID 归并） | 1.0.2（无 Release） | 2026-12-28 | 模组改动 |
+| [blessing-skin-njit-oauth](https://github.com/njit-fkcy/blessing-skin-njit-oauth) | 公开 | **2026-12-28 新建**：皮肤站统一身份 OAuth 登录插件（`njit-oauth`） | 1.0.1（无 Release） | 2026-12-28 | 插件改动 |
+| [blessing-skin-njit-yggdrasil](https://github.com/njit-fkcy/blessing-skin-njit-yggdrasil) | 公开 | **2026-12-28 新建**：皮肤站 Yggdrasil 认证插件（`njit-yggdrasil`） | 1.0.0（无 Release） | 2026-12-28 | 插件改动 |
+| [blessing-skin-mua-union-oauth](https://github.com/njit-fkcy/blessing-skin-mua-union-oauth) | 公开 | **2026-12-28 新建**：MUA Union OAuth 2.0 联合认证插件（`mua-union-oauth`） | 1.0.0（无 Release） | 2026-12-28 | 插件改动 |
+| [blessing-skin-invitation-codes](https://github.com/njit-fkcy/blessing-skin-invitation-codes) | 公开 | **2026-12-28 新建**：邀请码插件（基于 InvitationCodes 3.1.3-0.0.1 二次开发，含官网同步接口） | 3.1.3-0.0.1（无 Release） | 2026-12-28 | 插件改动 |
 
 **下载入口**：官网 <https://www.njit-fkcy.top>（`njitmc.club` 已 301 至此）；更新清单 <https://www.njit-fkcy.top/update/njitmcl.json>；整合包与存档走 `PCL-NJITMCL-Modpacks`。
 
@@ -384,6 +394,8 @@ njitmc-changelog/
 | 2026-12-28 | 官网 / 教程 | **服主接入教程补充「MUA 登录 · 双重验证」与官网登录说明**：`templates/console_guide.html` 步骤 1 提示双重验证；新增 `#mua-2fa` 说明块（本站账号 TOTP 在 MUA OAuth 入口的校验、5 分钟/5 次、信任本设备 30 天、登录态 24 小时、DST 游戏内登录仍需验证码）；两站覆盖并重启 `blockdimension`/`blockdimension-test`，公网两站 `/console/guide` 200 含新文案 | [changes/2026-12-28.md](changes/2026-12-28.md) |
 
 | 2026-12-28 | 官网 / DST Mod | **DST 统计/登录 Mod 接入方式改为创意工坊（教程与控制台同步）**：`console_guide.html` 第 3 步重写为工坊优先（`["workshop-3864374752"] = { enabled = true }`、`ServerModSetup("3864374752")`、不得与旧本地版并存、兼容旧方式说明、玩家删旧本地副本、工坊 2.3.1 超时仍 180 秒而 `.14` 本地已 600 秒）；`console.html` 接入步骤第 1 条同步工坊版；两站部署并重启，公网两站 `/console/guide` 200 含 `workshop-3864374752` | [changes/2026-12-28.md](changes/2026-12-28.md) |
+
+| 2026-12-28 | 组织仓库 / 自开发 Mod | **自开发 Mod / 插件统一建立 GitHub 仓库（8 个）**：`njit-dst-center-bridge`、`njit-dst-agent`、`njit-yggauth-bridge`、`njit-uuid-bridge`、`blessing-skin-njit-oauth`、`blessing-skin-njit-yggdrasil`、`blessing-skin-mua-union-oauth`、`blessing-skin-invitation-codes` 均在 `njit-fkcy` 下新建公开仓库并推送 `main`（各含 README/.gitignore，无凭据入库）；§1.1 仓库总览更新为实测 17 个（原 `njitmc-fkcy` 已不存在）；项目规则 §43 写入长期规则；记忆 MCP 已记录 | [changes/2026-12-28.md](changes/2026-12-28.md) |
 
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
