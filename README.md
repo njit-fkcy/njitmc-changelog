@@ -383,6 +383,8 @@ njitmc-changelog/
 
 | 2026-12-28 | 官网 / 教程 | **服主接入教程补充「MUA 登录 · 双重验证」与官网登录说明**：`templates/console_guide.html` 步骤 1 提示双重验证；新增 `#mua-2fa` 说明块（本站账号 TOTP 在 MUA OAuth 入口的校验、5 分钟/5 次、信任本设备 30 天、登录态 24 小时、DST 游戏内登录仍需验证码）；两站覆盖并重启 `blockdimension`/`blockdimension-test`，公网两站 `/console/guide` 200 含新文案 | [changes/2026-12-28.md](changes/2026-12-28.md) |
 
+| 2026-12-28 | 官网 / DST Mod | **DST 统计/登录 Mod 接入方式改为创意工坊（教程与控制台同步）**：`console_guide.html` 第 3 步重写为工坊优先（`["workshop-3864374752"] = { enabled = true }`、`ServerModSetup("3864374752")`、不得与旧本地版并存、兼容旧方式说明、玩家删旧本地副本、工坊 2.3.1 超时仍 180 秒而 `.14` 本地已 600 秒）；`console.html` 接入步骤第 1 条同步工坊版；两站部署并重启，公网两站 `/console/guide` 200 含 `workshop-3864374752` | [changes/2026-12-28.md](changes/2026-12-28.md) |
+
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
 ---
