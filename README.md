@@ -381,6 +381,8 @@ njitmc-changelog/
 | 2026-12-27 | 官网 / 中控 / DST / 皮肤站 | **统一授权体系部署**：`njit-hub` 扩展平台（组织/服务器/成员/角色/一次性注册码/审计/指令/事件与时长统计，`servers.connect_address`）；`.14` 部署 `dst-agent` + `dst_center_bridge` 统计 Mod，转为 Klei 在线模式（令牌只存服务器）；公网经 www frps 面板新增 4 条 UDP 隧道（5844→10999、5845→27016、5846→11000、5847→27017）+.14 `frpc-dst`，直连 `www.njit-fkcy.top:5844`；官网上线 `/console` 统一授权控制台、`/console/guide` 玩家/服主教程、`/api/dst-activity` + `/dst-activity.js` 合并 DST 游玩动态；皮肤站模型库/详情/上传/衣柜加服主教程与控制台入口并修复 `/models` 500 | [changes/2026-12-27.md](changes/2026-12-27.md) |
 | 2026-12-27（更正） | 官网 / 中控 / DST | **DST 公网入口改标准端口（弃用 5840-5860 映射）**：用户放行阿里云安全组 UDP 10999/11000/27016/27017/8766/8767 后，www `frps.toml` allowPorts 追加三段并重启 frps；面板 `tunnels` 表 6 条 `dst-*` 同端口 UDP 隧道（10999/27016/8766/11000/27017/8767）+.14 `frpc-dst` 6 条代理；中控 `connect_address=www.njit-fkcy.top:10999`；两站 `console.html`/`console_guide.html` 文案改标准端口；5844-5847 废弃 | [changes/2026-12-27.md](changes/2026-12-27.md) |
 
+| 2026-12-28 | 官网 / 教程 | **服主接入教程补充「MUA 登录 · 双重验证」与官网登录说明**：`templates/console_guide.html` 步骤 1 提示双重验证；新增 `#mua-2fa` 说明块（本站账号 TOTP 在 MUA OAuth 入口的校验、5 分钟/5 次、信任本设备 30 天、登录态 24 小时、DST 游戏内登录仍需验证码）；两站覆盖并重启 `blockdimension`/`blockdimension-test`，公网两站 `/console/guide` 200 含新文案 | [changes/2026-12-28.md](changes/2026-12-28.md) |
+
 **注意**：2026-10-28 及更早的改动不在本仓库，见社团权威档案（本机档案目录 `ai对系统的全局改动及权威索引\`，含档案-01 本机、档案-03 内网 wg、档案-04 官网、档案-05 启动器）。
 
 ---
